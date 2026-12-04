@@ -92,7 +92,7 @@ class MLP:
         # calculate loss,
         # 1e-12 avoid log(0)
         epsilon = 1e-12
-        log_output = torch.log(output.clamp(epsilon, 1 - epsilon))
+        log_output = torch.log(output.clamp(epsilon, 1-epsilon))
         loss = torch.mean(-torch.sum(y * log_output, dim=1))
 
         # call backward function
